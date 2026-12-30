@@ -1,0 +1,53 @@
+INFO:root:Namespace(model_name='GRU4Rec', model_mode='')
+INFO:root:--------------------------------------------- BEGIN: 2026-12-29 22:37:01 ---------------------------------------------
+INFO:root:
+=======================================
+ Arguments          | Values           
+=======================================
+ batch_size         | 256             
+ data_appendix      |                 
+ dataset            | MovieLens_1M_seq
+ dropout            | 0               
+ early_stop         | 6               
+ emb_size           | 64              
+ epoch              | 25              
+ eval_batch_size    | 256             
+ gpu                | 0               
+ hidden_size        | 100             
+ history_max        | 20              
+ l2                 | 0.0001          
+ lr                 | 0.001           
+ main_metric        |                 
+ num_neg            | 1               
+ num_workers        | 0               
+ optimizer          | Adam            
+ random_seed        | 0               
+ save_final_results | 0               
+ test_all           | 0               
+ topk               | 5,10,20,50      
+=======================================
+INFO:root:Device: cpu
+INFO:root:Load corpus from ../data/MovieLens_1M_seq\SeqReader.pkl
+INFO:root:#params: 256328
+INFO:root:GRU4Rec(
+  (i_embeddings): Embedding(3126, 64)
+  (rnn): GRU(64, 100, batch_first=True)
+  (out): Linear(in_features=100, out_features=64, bias=True)
+)
+INFO:root:Test Before Training: (HR@5:0.0504,NDCG@5:0.0299,HR@10:0.0911,NDCG@10:0.0428,HR@20:0.1898,NDCG@20:0.0676,HR@50:0.4793,NDCG@50:0.1239)
+INFO:root:Optimizer: Adam
+INFO:root:Epoch 1     loss=0.3110 [196.9 s]	dev=(HR@5:0.3677,NDCG@5:0.2449) [0.3 s] *
+INFO:root:Epoch 2     loss=0.2468 [175.5 s]	dev=(HR@5:0.3967,NDCG@5:0.2685) [0.3 s] *
+INFO:root:Epoch 3     loss=0.2178 [172.0 s]	dev=(HR@5:0.4160,NDCG@5:0.2773) [0.3 s] *
+INFO:root:Epoch 4     loss=0.1924 [166.8 s]	dev=(HR@5:0.4349,NDCG@5:0.3005) [0.3 s] *
+INFO:root:Epoch 5     loss=0.1777 [163.8 s]	dev=(HR@5:0.4558,NDCG@5:0.3130) [0.2 s] *
+INFO:root:Epoch 6     loss=0.1718 [162.6 s]	dev=(HR@5:0.4600,NDCG@5:0.3200) [0.3 s] *
+INFO:root:Epoch 7     loss=0.1685 [161.4 s]	dev=(HR@5:0.4654,NDCG@5:0.3230) [0.2 s] *
+INFO:root:Epoch 8     loss=0.1635 [160.0 s]	dev=(HR@5:0.4654,NDCG@5:0.3291) [0.3 s] *
+INFO:root:Epoch 9     loss=0.1584 [160.6 s]	dev=(HR@5:0.4728,NDCG@5:0.3295) [0.3 s] *
+INFO:root:Epoch 10    loss=0.1570 [153.1 s]	dev=(HR@5:0.4801,NDCG@5:0.3346) [0.2 s] *
+INFO:root:Epoch 11    loss=0.1543 [155.3 s]	dev=(HR@5:0.4832,NDCG@5:0.3398) [0.2 s] *
+INFO:root:Epoch 12    loss=0.1527 [155.2 s]	dev=(HR@5:0.4735,NDCG@5:0.3288) [0.2 s]
+INFO:root:Epoch 13    loss=0.1513 [86.5 s]	dev=(HR@5:0.4828,NDCG@5:0.3405) [0.1 s] *
+INFO:root:Epoch 14    loss=0.1511 [70.5 s]	dev=(HR@5:0.4762,NDCG@5:0.3392) [0.1 s]
+INFO:root:Epoch 15    loss=0.1492 [66.8 s]	dev=(HR@5:0.4867,NDCG@5:0.3405) [0.1 s]

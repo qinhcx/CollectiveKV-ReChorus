@@ -1,0 +1,84 @@
+INFO:root:Namespace(model_name='CollectiveKV', model_mode='')
+INFO:root:--------------------------------------------- BEGIN: 2026-12-29 22:27:35 ---------------------------------------------
+INFO:root:
+===========================================
+ Arguments          | Values               
+===========================================
+ balance_weight     | 0.1                 
+ batch_size         | 256                 
+ data_appendix      |                     
+ dataset            | Grocery_and_Gourm...
+ dropout            | 0                   
+ early_stop         | 6                   
+ emb_size           | 64                  
+ epoch              | 25                  
+ eval_batch_size    | 256                 
+ gpu                | 0                   
+ history_max        | 20                  
+ l2                 | 0.0001              
+ lr                 | 0.001               
+ main_metric        |                     
+ num_heads          | 1                   
+ num_layers         | 1                   
+ num_neg            | 1                   
+ num_workers        | 0                   
+ optimizer          | Adam                
+ peak_weight        | 1.0                 
+ pool_size          | 1024                
+ random_seed        | 0                   
+ save_final_results | 0                   
+ share_k            | 1                   
+ share_v            | 1                   
+ test_all           | 0                   
+ topk               | 5,10,20,50          
+ user_kv_dim        | 1                   
+===========================================
+INFO:root:Device: cpu
+INFO:root:Load corpus from ../data/Grocery_and_Gourmet_Food\SeqReader.pkl
+INFO:root:#params: 834050
+INFO:root:CollectiveKV(
+  (i_embeddings): Embedding(8714, 64)
+  (p_embeddings): Embedding(21, 64)
+  (transformer_block): ModuleList(
+    (0): CollectiveKVLayer(
+      (masked_attn_head): CollectiveKVMultiHeadAttention(
+        (q_linear): Linear(in_features=64, out_features=64, bias=True)
+        (k_u_linear): Linear(in_features=64, out_features=1, bias=True)
+        (k_router): Linear(in_features=64, out_features=1024, bias=True)
+        (v_u_linear): Linear(in_features=64, out_features=1, bias=True)
+        (v_router): Linear(in_features=64, out_features=1024, bias=True)
+      )
+      (layer_norm1): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+      (dropout1): Dropout(p=0, inplace=False)
+      (linear1): Linear(in_features=64, out_features=64, bias=True)
+      (linear2): Linear(in_features=64, out_features=64, bias=True)
+      (layer_norm2): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+      (dropout2): Dropout(p=0, inplace=False)
+    )
+  )
+)
+INFO:root:Test Before Training: (HR@5:0.0466,NDCG@5:0.0271,HR@10:0.0972,NDCG@10:0.0432,HR@20:0.1937,NDCG@20:0.0673,HR@50:0.4902,NDCG@50:0.1251)
+INFO:root:Optimizer: Adam
+INFO:root:Epoch 1     loss=0.6597 [56.8 s]	dev=(HR@5:0.3127,NDCG@5:0.2160) [2.8 s] *
+INFO:root:Epoch 2     loss=0.4037 [54.1 s]	dev=(HR@5:0.3544,NDCG@5:0.2531) [2.8 s] *
+INFO:root:Epoch 3     loss=0.3330 [53.7 s]	dev=(HR@5:0.3811,NDCG@5:0.2786) [2.8 s] *
+INFO:root:Epoch 4     loss=0.2546 [53.0 s]	dev=(HR@5:0.3919,NDCG@5:0.2904) [2.8 s] *
+INFO:root:Epoch 5     loss=0.1924 [53.1 s]	dev=(HR@5:0.3891,NDCG@5:0.2900) [2.8 s]
+INFO:root:Epoch 6     loss=0.1520 [51.5 s]	dev=(HR@5:0.3979,NDCG@5:0.2976) [2.6 s] *
+INFO:root:Epoch 7     loss=0.1271 [47.7 s]	dev=(HR@5:0.3935,NDCG@5:0.2969) [2.6 s]
+INFO:root:Epoch 8     loss=0.1109 [39.4 s]	dev=(HR@5:0.3923,NDCG@5:0.2982) [2.3 s] *
+INFO:root:Epoch 9     loss=0.0992 [37.2 s]	dev=(HR@5:0.3896,NDCG@5:0.2949) [2.2 s]
+INFO:root:Epoch 10    loss=0.0923 [32.5 s]	dev=(HR@5:0.3843,NDCG@5:0.2916) [2.0 s]
+INFO:root:Epoch 11    loss=0.0864 [32.0 s]	dev=(HR@5:0.3863,NDCG@5:0.2947) [2.1 s]
+INFO:root:Epoch 12    loss=0.0800 [42.8 s]	dev=(HR@5:0.3851,NDCG@5:0.2936) [3.3 s]
+INFO:root:Epoch 13    loss=0.0796 [69.9 s]	dev=(HR@5:0.3846,NDCG@5:0.2936) [3.1 s]
+INFO:root:Early stop at 13 based on dev result.
+INFO:root:
+Best Iter(dev)=    8	 dev=(HR@5:0.3923,NDCG@5:0.2982) [657.6 s] 
+INFO:root:Load model from ../../artifacts/experiments/models/Grocery_and_Gourmet_Food__CollectiveKV__tune_peak1.0_bal0.1.pt
+INFO:root:
+Dev  After Training: (HR@5:0.3923,NDCG@5:0.2982,HR@10:0.4812,NDCG@10:0.3271,HR@20:0.5869,NDCG@20:0.3537,HR@50:0.7858,NDCG@50:0.3930)
+INFO:root:
+Test After Training: (HR@5:0.3405,NDCG@5:0.2517,HR@10:0.4346,NDCG@10:0.2821,HR@20:0.5421,NDCG@20:0.3092,HR@50:0.7578,NDCG@50:0.3518)
+INFO:root:
+--------------------------------------------- END: 2026-12-29 22:38:42 ---------------------------------------------

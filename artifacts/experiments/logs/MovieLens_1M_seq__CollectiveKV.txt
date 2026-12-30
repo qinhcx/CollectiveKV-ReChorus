@@ -1,0 +1,130 @@
+INFO:root:Namespace(model_name='CollectiveKV', model_mode='')
+INFO:root:--------------------------------------------- BEGIN: 2026-12-29 22:37:01 ---------------------------------------------
+INFO:root:
+=======================================
+ Arguments          | Values           
+=======================================
+ balance_weight     | 1.0             
+ batch_size         | 256             
+ data_appendix      |                 
+ dataset            | MovieLens_1M_seq
+ dropout            | 0               
+ early_stop         | 6               
+ emb_size           | 64              
+ epoch              | 25              
+ eval_batch_size    | 256             
+ gpu                | 0               
+ history_max        | 20              
+ l2                 | 0.0001          
+ lr                 | 0.001           
+ main_metric        |                 
+ num_heads          | 1               
+ num_layers         | 1               
+ num_neg            | 1               
+ num_workers        | 0               
+ optimizer          | Adam            
+ peak_weight        | 0.01            
+ pool_size          | 1024            
+ random_seed        | 0               
+ save_final_results | 0               
+ share_k            | 1               
+ share_v            | 1               
+ test_all           | 0               
+ topk               | 5,10,20,50      
+ user_kv_dim        | 1               
+=======================================
+INFO:root:Device: cpu
+INFO:root:Load corpus from ../data/MovieLens_1M_seq\SeqReader.pkl
+INFO:root:#params: 476418
+INFO:root:CollectiveKV(
+  (i_embeddings): Embedding(3126, 64)
+  (p_embeddings): Embedding(21, 64)
+  (transformer_block): ModuleList(
+    (0): CollectiveKVLayer(
+      (masked_attn_head): CollectiveKVMultiHeadAttention(
+        (q_linear): Linear(in_features=64, out_features=64, bias=True)
+        (k_u_linear): Linear(in_features=64, out_features=1, bias=True)
+        (k_router): Linear(in_features=64, out_features=1024, bias=True)
+        (v_u_linear): Linear(in_features=64, out_features=1, bias=True)
+        (v_router): Linear(in_features=64, out_features=1024, bias=True)
+      )
+      (layer_norm1): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+      (dropout1): Dropout(p=0, inplace=False)
+      (linear1): Linear(in_features=64, out_features=64, bias=True)
+      (linear2): Linear(in_features=64, out_features=64, bias=True)
+      (layer_norm2): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+      (dropout2): Dropout(p=0, inplace=False)
+    )
+  )
+)
+INFO:root:Test Before Training: (HR@5:0.0448,NDCG@5:0.0255,HR@10:0.0959,NDCG@10:0.0418,HR@20:0.1981,NDCG@20:0.0673,HR@50:0.5106,NDCG@50:0.1282)
+INFO:root:Optimizer: Adam
+INFO:root:Namespace(model_name='CollectiveKV', model_mode='')
+INFO:root:--------------------------------------------- BEGIN: 2026-12-29 22:39:51 ---------------------------------------------
+INFO:root:
+=======================================
+ Arguments          | Values           
+=======================================
+ balance_weight     | 1.0             
+ batch_size         | 256             
+ data_appendix      |                 
+ dataset            | MovieLens_1M_seq
+ dropout            | 0               
+ early_stop         | 6               
+ emb_size           | 64              
+ epoch              | 15              
+ eval_batch_size    | 256             
+ gpu                | 0               
+ history_max        | 20              
+ l2                 | 0.0001          
+ lr                 | 0.001           
+ main_metric        |                 
+ num_heads          | 1               
+ num_layers         | 1               
+ num_neg            | 1               
+ num_workers        | 0               
+ optimizer          | Adam            
+ peak_weight        | 0.01            
+ pool_size          | 1024            
+ random_seed        | 0               
+ save_final_results | 0               
+ share_k            | 1               
+ share_v            | 1               
+ test_all           | 0               
+ topk               | 5,10,20,50      
+ user_kv_dim        | 1               
+=======================================
+INFO:root:Device: cpu
+INFO:root:Load corpus from ../data/MovieLens_1M_seq\SeqReader.pkl
+INFO:root:#params: 476418
+INFO:root:CollectiveKV(
+  (i_embeddings): Embedding(3126, 64)
+  (p_embeddings): Embedding(21, 64)
+  (transformer_block): ModuleList(
+    (0): CollectiveKVLayer(
+      (masked_attn_head): CollectiveKVMultiHeadAttention(
+        (q_linear): Linear(in_features=64, out_features=64, bias=True)
+        (k_u_linear): Linear(in_features=64, out_features=1, bias=True)
+        (k_router): Linear(in_features=64, out_features=1024, bias=True)
+        (v_u_linear): Linear(in_features=64, out_features=1, bias=True)
+        (v_router): Linear(in_features=64, out_features=1024, bias=True)
+      )
+      (layer_norm1): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+      (dropout1): Dropout(p=0, inplace=False)
+      (linear1): Linear(in_features=64, out_features=64, bias=True)
+      (linear2): Linear(in_features=64, out_features=64, bias=True)
+      (layer_norm2): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+      (dropout2): Dropout(p=0, inplace=False)
+    )
+  )
+)
+INFO:root:Test Before Training: (HR@5:0.0448,NDCG@5:0.0255,HR@10:0.0959,NDCG@10:0.0418,HR@20:0.1981,NDCG@20:0.0673,HR@50:0.5106,NDCG@50:0.1282)
+INFO:root:Optimizer: Adam
+INFO:root:Epoch 1     loss=0.2748 [243.1 s]	dev=(HR@5:0.4179,NDCG@5:0.2933) [0.3 s] *
+INFO:root:Epoch 2     loss=0.1942 [234.7 s]	dev=(HR@5:0.4160,NDCG@5:0.2914) [0.3 s]
+INFO:root:Epoch 3     loss=0.1815 [225.4 s]	dev=(HR@5:0.4318,NDCG@5:0.2992) [0.3 s] *
+INFO:root:Epoch 4     loss=0.1742 [222.1 s]	dev=(HR@5:0.4465,NDCG@5:0.3151) [0.3 s] *
+INFO:root:Epoch 5     loss=0.1685 [219.7 s]	dev=(HR@5:0.4392,NDCG@5:0.3086) [0.3 s]
+INFO:root:Epoch 6     loss=0.1650 [219.0 s]	dev=(HR@5:0.4461,NDCG@5:0.3113) [0.3 s]
+INFO:root:Epoch 7     loss=0.1652 [212.6 s]	dev=(HR@5:0.4384,NDCG@5:0.3084) [0.3 s]
+INFO:root:Epoch 8     loss=0.1625 [217.6 s]	dev=(HR@5:0.4477,NDCG@5:0.3149) [0.3 s]

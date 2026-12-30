@@ -1,0 +1,13 @@
+{
+  "users": 6032,
+  "items": 3125,
+  "train": 568731,
+  "dev": 2589,
+  "test": 2877,
+  "max_day": 1038,
+  "split_day_train": 830,
+  "split_day_dev": 934,
+  "positive_after_5core": 574376,
+  "negatives_per_row": 99,
+  "source_md5_ratings": "a89aa3591bc97d6d4e0c89459ff39362"
+}
